@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proteja-se Online - Conscientização Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #0b0551;
+            background: linear-gradient(135deg, #0b0551 0%, #0b0551 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: rgb(0, 0, 0);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo::before {
+            content: "🛡️";
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgb(0, 0, 0);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        main {
+            background: white;
+            margin: -50px 0 0;
+            border-radius: 30px 30px 0 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .threats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .threat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #e74c3c;
+            transition: transform 0.3s ease;
+        }
+
+        .threat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .threat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .threat-card h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            margin: 60px 0;
+            padding: 60px 30px;
+            border-radius: 20px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tip-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tip-number {
+            background: #ffd700;
+            color: #333;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .quiz-section {
+            background: #f8f9fa;
+            padding: 60px 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .option {
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #74b9ff;
+            background: #f8f9ff;
+        }
+
+        .option.correct {
+            border-color: #00b894;
+            background: #f0fff4;
+        }
+
+        .option.wrong {
+            border-color: #e74c3c;
+            background: #fff0f0;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #74b9ff;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .threats-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Proteja-se Online</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#ameacas">Ameaças</a></li>
+                <li><a href="#prevencao">Prevenção</a></li>
+                <li><a href="#teste">Teste seus Conhecimentos</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Proteja-se dos Golpes Digitais</h1>
+            <p>Aprenda a identificar e evitar golpes de engenharia social e phishing</p>
+            <a href="#ameacas" class="cta-button">Comece a Aprender</a>
+        </div>
+    </section>
+
+    <main>
+        <section id="ameacas" class="container">
+            <h2 class="section-title">Principais Ameaças Digitais</h2>
+            
+            <div class="threats-grid">
+                <div class="threat-card">
+                    <div class="threat-icon">📧</div>
+                    <h3>Phishing por Email</h3>
+                    <p>Emails falsos que imitam empresas legítimas para roubar dados pessoais, senhas e informações bancárias.</p>
+                    <strong>Exemplo:</strong> "Seu banco precisa que você confirme sua senha urgentemente..."
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-icon">💬</div>
+                    <h3>Engenharia Social</h3>
+                    <p>Manipulação psicológica para obter informações confidenciais através de ligações ou mensagens.</p>
+                    <strong>Exemplo:</strong> "Olá, sou do suporte técnico. Preciso que você me passe sua senha..."
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-icon">🔗</div>
+                    <h3>Links Maliciosos</h3>
+                    <p>Links que direcionam para sites falsos que imitam páginas originais para capturar dados.</p>
+                    <strong>Exemplo:</strong> Sites que imitam bancos, redes sociais ou lojas online.
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-icon">📱</div>
+                    <h3>Smishing (SMS)</h3>
+                    <p>Golpes aplicados através de mensagens de texto no celular.</p>
+                    <strong>Exemplo:</strong> "Você ganhou um prêmio! Clique no link para resgatar..."
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-icon">📞</div>
+                    <h3>Vishing (Voz)</h3>
+                    <p>Golpes aplicados por telefone, onde criminosos se passam por funcionários de empresas.</p>
+                    <strong>Exemplo:</strong> "Seu cartão foi clonado. Preciso dos dados para bloquear..."
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-icon">👥</div>
+                    <h3>Fake Profiles</h3>
+                    <p>Perfis falsos em redes sociais usados para estabelecer confiança antes do golpe.</p>
+                    <strong>Exemplo:</strong> Perfis que imitam pessoas conhecidas ou criam relacionamentos falsos.
+                </div>
+            </div>
+        </section>
+
+        <div class="tips-section" id="prevencao">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 20px;">Como se Proteger</h2>
+                <p style="text-align: center; font-size: 1.1rem; opacity: 0.9;">Siga estas dicas essenciais para manter sua segurança online</p>
+                
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <div class="tip-number">1</div>
+                        <h3>Verifique o Remetente</h3>
+                        <p>Sempre confirme se emails e mensagens realmente vieram de empresas oficiais</p>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">2</div>
+                        <h3>Desconfie de Urgência</h3>
+                        <p>Golpistas criam senso de urgência. Pare, respire e analise antes de agir</p>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">3</div>
+                        <h3>Verifique URLs</h3>
+                        <p>Confira se o endereço do site está correto e possui certificado de segurança (https)</p>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">4</div>
+                        <h3>Use Autenticação Dupla</h3>
+                        <p>Ative a verificação em duas etapas em todas as suas contas importantes</p>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">5</div>
+                        <h3>Mantenha Software Atualizado</h3>
+                        <p>Atualize sistemas, navegadores e antivírus regularmente</p>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">6</div>
+                        <h3>Educação Contínua</h3>
+                        <p>Mantenha-se informado sobre novos tipos de golpes e ameaças</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="teste" class="container">
+            <div class="quiz-section">
+                <div class="quiz-container">
+                    <h2 style="text-align: center; margin-bottom: 30px;">Teste seus Conhecimentos</h2>
+                    
+                    <div class="question">
+                        <h3>1. Você recebeu um email do "seu banco" pedindo para confirmar dados urgentemente. O que fazer?</h3>
+                        <div class="options">
+                            <div class="option" onclick="selectOption(this, false)">Clicar no link imediatamente para não perder o prazo</div>
+                            <div class="option" onclick="selectOption(this, true)">Contatar o banco pelos canais oficiais para verificar</div>
+                            <div class="option" onclick="selectOption(this, false)">Responder o email com os dados solicitados</div>
+                            <div class="option" onclick="selectOption(this, false)">Ignorar completamente</div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. O que caracteriza um link suspeito?</h3>
+                        <div class="options">
+                            <div class="option" onclick="selectOption(this, false)">Possui https no início</div>
+                            <div class="option" onclick="selectOption(this, true)">Tem erros de ortografia no domínio (ex: gogle.com)</div>
+                            <div class="option" onclick="selectOption(this, false)">É enviado por email</div>
+                            <div class="option" onclick="selectOption(this, false)">Tem extensão .com</div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. Alguém liga se passando pelo suporte técnico pedindo acesso ao seu computador. Você deve:</h3>
+                        <div class="options">
+                            <div class="option" onclick="selectOption(this, false)">Permitir o acesso para resolver o problema</div>
+                            <div class="option" onclick="selectOption(this, true)">Desligar e ligar para a empresa pelos canais oficiais</div>
+                            <div class="option" onclick="selectOption(this, false)">Pedir para ligar mais tarde</div>
+                            <div class="option" onclick="selectOption(this, false)">Dar apenas a senha do email</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recursos" class="container">
+            <h2 class="section-title">Recursos Úteis</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px;">
+                    <h3>🚨 Como Denunciar</h3>
+                    <p>Se você foi vítima de golpe, denuncie:</p>
+                    <ul style="margin-top: 15px; padding-left: 20px;">
+                        <li>Delegacia de Crimes Virtuais</li>
+                        <li>Banco Central (para golpes bancários)</li>
+                        <li>Procon</li>
+                        <li>Safernet.org.br</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px;">
+                    <h3>🔍 Ferramentas de Verificação</h3>
+                    <p>Sites para verificar links suspeitos:</p>
+                    <ul style="margin-top: 15px; padding-left: 20px;">
+                        <li>VirusTotal.com</li>
+                        <li>URLVoid.com</li>
+                        <li>Google Safe Browsing</li>
+                        <li>Whois.net (para verificar domínios)</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px;">
+                    <h3>📚 Mantenha-se Informado</h3>
+                    <p>Acompanhe atualizações sobre segurança:</p>
+                    <ul style="margin-top: 15px; padding-left: 20px;">
+                        <li>CERT.br</li>
+                        <li>Sites oficiais dos bancos</li>
+                        <li>Boletins de segurança</li>
+                        <li>Cursos gratuitos online</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre</h3>
+                    <p>Este site foi criado para educar e conscientizar sobre os riscos da engenharia social e phishing.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>Em caso de dúvidas, procure sempre os canais oficiais das empresas e órgãos competentes.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Emergência</h3>
+                    <p>Se você foi vítima de golpe, procure imediatamente a polícia e entre em contato com seu banco.</p>
+                </div>
+            </div>
+            <p>&copy; 2025 Proteja-se Online. Material educativo para conscientização digital.</p>
+        </div>
+    </footer>
+
+    <script>
+        function selectOption(element, isCorrect) {
+            const question = element.closest('.question');
+            const options = question.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+            });
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+                options.forEach(opt => {
+                    if (opt.onclick.toString().includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
